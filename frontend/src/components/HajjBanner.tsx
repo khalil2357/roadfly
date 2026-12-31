@@ -2,9 +2,9 @@ import { ArrowRight, Landmark, Package } from "lucide-react";
 
 export default function HajjBanner() {
   return (
-    <section className="relative overflow-hidden bg-[#fbf7ee]">
-      <div className="grid items-stretch md:grid-cols-[46%_54%]">
-        <div className="relative z-10 px-5 py-10 sm:px-12 lg:px-16">
+    <section className="relative overflow-hidden bg-[#fbf7ee] lg:min-h-[calc((100svh-60px)/2)]">
+      <div className="grid items-stretch md:grid-cols-[46%_54%] lg:min-h-[calc((100svh-60px)/2)]">
+        <div className="relative z-10 px-5 py-10 sm:px-12 lg:flex lg:flex-col lg:justify-center lg:px-16 lg:py-6">
           <Landmark aria-hidden className="mx-auto h-10 w-10 text-amber-500" />
           <div className="mt-1 flex items-center justify-center gap-3">
             <span className="hidden h-px w-12 bg-amber-400 lg:block" />
