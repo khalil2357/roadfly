@@ -37,7 +37,7 @@ const airlines = [
 export type Flight = {
   id: string; airline: string; color: string; no: string;
   dep: string; arr: string; depMin: number; durMin: number;
-  stops: number; price: number; from: string; to: string;
+  stops: number; price: number; from: string; to: string; currency?: string; date?: string;
 };
 
 const seed = (s: string) => {
@@ -65,4 +65,23 @@ export function searchFlights(from: string, to: string, date: string, cls: strin
       from, to,
     };
   }).sort((x, y) => x.price - y.price);
+}
+
+const palette = ["#0b63e5", "#0a7a3d", "#c8102e", "#5c0632", "#e81932", "#0b3a8c", "#5b2a86", "#0072bc"];
+export type FlightSearch = { flights: Flight[]; source: "live" | "demo" };
+
+/** Live search through the /api/flights Pages Function (Amadeus); falls back to demo data. */
+export async function fetchFlights(p: { from: string; to: string; date: string; ret?: string; cls: string; pax: number }): Promise<FlightSearch> {
+  try {
+    const q = new URLSearchParams({ from: p.from, to: p.to, date: p.date, cls: p.cls, pax: String(p.pax) });
+    if (p.ret) q.set("ret", p.ret);
+    const r = await fetch(`/api/flights?${q}`);
+    if (r.ok && (r.headers.get("content-type") || "").includes("json")) {
+      const d = await r.json();
+      if (Array.isArray(d.flights) && d.flights.length) {
+        return { source: "live", flights: d.flights.map((f: Flight & { code?: string }, i: number) => ({ ...f, color: palette[i % palette.length] })) };
+      }
+    }
+  } catch { /* fall through to demo */ }
+  return { source: "demo", flights: searchFlights(p.from, p.to, p.date, p.cls, p.pax) };
 }

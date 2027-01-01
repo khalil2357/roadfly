@@ -16,3 +16,6 @@ body {
   color: var(--navy);
   font-family: var(--font-jakarta), system-ui, sans-serif;
 }
+
+@keyframes rf-drop { from { transform: translateY(-16px); opacity: 0 } to { transform: none; opacity: 1 } }
+.rf-drop { animation: rf-drop .22s ease-out; }
