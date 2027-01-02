@@ -141,7 +141,7 @@ export const testimonials = [
 ];
 
 export const nav = [
-  { label: "Flights", href: "/flights" }, { label: "Hotels", href: "/hotels" }, { label: "Bus", href: "/bus" },
-  { label: "Holidays", href: "/holidays" }, { label: "Visa", href: "/visa" }, { label: "eSIM", href: "/esim" },
-  { label: "Hajj & Umrah", href: "/hajj-umrah" }, { label: "Offers", href: "/offers" },
+  { label: "Flights", href: "/flights" }, { label: "Hajj & Umrah", href: "/hajj-umrah" }, { label: "Hotels", href: "/hotels" },
+  { label: "Bus", href: "/bus" }, { label: "Holidays", href: "/holidays" }, { label: "Visa", href: "/visa" },
+  { label: "eSIM", href: "/esim" }, { label: "Offers", href: "/offers" },
 ];

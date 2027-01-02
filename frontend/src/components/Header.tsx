@@ -7,7 +7,7 @@ import { nav } from "@/lib/content";
 import { useAuth } from "@/lib/auth";
 
 type Item = [string, string, React.ComponentType<{ className?: string; strokeWidth?: number }>];
-const travel: Item[] = [["Flight", "/flights", Plane], ["Hotel", "/hotels", BedDouble], ["Bus", "/bus", Bus], ["Holidays", "/holidays", Palmtree], ["Visa", "/visa", FileText], ["eSIM", "/esim", Smartphone], ["Hajj & Umrah", "/hajj-umrah", Landmark]];
+const travel: Item[] = [["Flight", "/flights", Plane], ["Hajj & Umrah", "/hajj-umrah", Landmark], ["Hotel", "/hotels", BedDouble], ["Bus", "/bus", Bus], ["Holidays", "/holidays", Palmtree], ["Visa", "/visa", FileText], ["eSIM", "/esim", Smartphone]];
 const extras: Item[] = [["Offers", "/offers", Tag], ["Manage Booking", "/manage-booking", Ticket], ["Travel Blog", "/blog", BookOpen]];
 const company: Item[] = [["About Us", "/about", Info], ["Contact", "/contact", Mail], ["Help Center", "/faq", CircleHelp]];
 
